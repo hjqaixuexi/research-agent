@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>AI Research Agent</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <div class="app-container">
+            <!-- 左侧侧边栏：会话列表 -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h2>历史会话</h2>
+                    <button id="new-chat-btn" class="btn-primary">
+                        + 新建对话
+                    </button>
+                </div>
+                <div id="session-list" class="session-list">
+                    <!-- 会话项将通过 JS 动态插入 -->
+                </div>
+            </aside>
+
+            <!-- 右侧主区域：聊天窗口 -->
+            <main class="chat-area">
+                <!-- 聊天头部 -->
+                <header class="chat-header">
+                    <h3 id="current-session-title">请选择或新建一个会话</h3>
+                    <div class="header-actions">
+                        <button
+                            id="delete-session-btn"
+                            class="btn-danger"
+                            style="display: none"
+                        >
+                            删除会话
+                        </button>
+                    </div>
+                </header>
+
+                <!-- 消息列表滚动区 -->
+                <div id="message-container" class="message-container">
+                    <div class="empty-state">
+                        <p>Research Agent 准备就绪</p>
+                        <p class="sub-text">
+                            你可以问我任何学术问题，我会帮你搜索 Arxiv 论文
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 底部输入区 -->
+                <footer class="input-area">
+                    <div class="input-wrapper">
+                        <textarea
+                            id="message-input"
+                            placeholder="输入你的研究问题... (Shift + Enter 换行)"
+                            rows="1"
+                        ></textarea>
+                        <button id="send-btn" disabled>发送</button>
+                    </div>
+                </footer>
+            </main>
+        </div>
+
+        <script src="main.js"></script>
+    </body>
+</html>
